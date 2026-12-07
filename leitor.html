@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitor - Palavras conhecidas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    body { margin: 0; background: var(--fundo); color: var(--texto); font: 19px/1.7 "Segoe UI", system-ui, sans-serif; }
+    #barra { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--fundo); border-bottom: 2px solid var(--lilas); font: 14px sans-serif; }
+    #barra button, #barra select { padding: 6px 12px; font-size: 14px; border-radius: 6px; }
+    #barra button { background: var(--lilas); color: #111111; border: none; cursor: pointer; }
+    #barra select { background: var(--fundo); color: var(--texto); border: 2px solid var(--lilas); }
+    #status { font-size: 13px; opacity: 0.8; }
+    #colar { display: none; max-width: 800px; margin: 16px auto 0; padding: 0 16px; }
+    #colar textarea { width: 100%; height: 160px; box-sizing: border-box; padding: 8px; background: var(--fundo); color: var(--texto); border: 2px solid var(--lilas); border-radius: 6px; font: 16px sans-serif; }
+    #colar button { margin-top: 8px; padding: 6px 14px; background: var(--lilas); color: #111111; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    #texto { max-width: 800px; margin: 0 auto; padding: 24px 16px 80px; }
+    .bloco { white-space: pre-wrap; }
+    .pagina-titulo { font: 12px sans-serif; opacity: 0.6; margin: 32px 0 6px; }
+    #vazio { opacity: 0.7; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div id="barra" class="sem-marca">
+    <button id="abrir">Abrir arquivo (PDF ou texto)</button>
+    <button id="endereco">PDF por endereço</button>
+    <button id="colarBtn">Colar texto</button>
+    <label for="modo">Modo</label>
+    <select id="modo">
+      <option value="geral">Geral (por idioma)</option>
+      <option value="texto">Só este texto</option>
+      <option value="soma">Este texto + geral</option>
+    </select>
+    <button id="zerar">Zerar este texto</button>
+    <span id="status"></span>
+    <input type="file" id="arquivo" accept=".pdf,.txt,.md,.text,application/pdf,text/plain" hidden>
+  </div>
+
+  <div id="colar" class="sem-marca">
+    <textarea id="areaColar" placeholder="Cole o texto aqui"></textarea>
+    <button id="mostrarColado">Mostrar</button>
+  </div>
+
+  <div id="texto">
+    <p id="vazio" class="sem-marca">Abra um PDF ou arquivo de texto, ou cole um texto. Ao selecionar uma palavra, Alt+1 grifa-a e Alt+2 escreve uma nota sobre ela para a lista geral; para o modo "só neste texto", Alt+K grifa e Alt+N abre a caixa de anotações. Alt+Shift+1 / Alt+Shift+K removem uma marcação.</p>
+  </div>
+
+  <script src="pdf.min.js"></script>
+  <script src="conteudo.js"></script>
+  <script src="leitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+:root {
+  --lilas: #e1aaf0;
+  --azul: #a7d8ff;
+  --rosa: #ff9ccf;
+  --fundo: #ffffff;
+  --texto: #111111;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #1c1c1c;
+    --texto: #eeeeee;
+  }
+}
+
+/* lilas = nas duas listas (ou unico modo ativo) */
+.palavra-conhecida {
+  background-color: var(--lilas) !important;
+  color: #111111 !important;
+  border-radius: 3px;
+  cursor: help;
+}
+
+/* azul = so na lista geral */
+.palavra-conhecida.cor-geral {
+  background-color: var(--azul) !important;
+}
+
+/* rosa = so na lista deste texto */
+.palavra-conhecida.cor-texto {
+  background-color: var(--rosa) !important;
+}
+
+#caixa-nota {
+  position: absolute;
+  z-index: 2147483647;
+  width: 240px;
+  padding: 10px;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 2px solid var(--lilas);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  font: 14px sans-serif;
+}
+
+#caixa-nota textarea {
+  width: 100%;
+  box-sizing: border-box;
+  height: 70px;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 1px solid var(--lilas);
+  border-radius: 4px;
+  font: 14px sans-serif;
+}
+
+#caixa-nota button {
+  margin-top: 6px;
+  padding: 4px 12px;
+  background: var(--lilas);
+  color: #111111;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#dica-nota {
+  position: absolute;
+  z-index: 2147483647;
+  max-width: 260px;
+  padding: 6px 10px;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 2px solid var(--lilas);
+  border-radius: 6px;
+  font: 14px sans-serif;
+  pointer-events: none;
+}
